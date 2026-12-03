@@ -8,11 +8,36 @@
    (:standard -w +a-4-40-41-42-44-45-48-67-70))))
 
 ; The documentation for a user's agent, agents/, written from the site's pages
-; by `make docs`: rowtype, which every other package depends on, installs it
-; whole, so $(opam var rowtype:doc) holds llms.txt and each page.
+; by `make docs`: every package installs it whole, so a package installed
+; alone, rowtype-migrate without rowtype, still holds llms.txt and each page in
+; $(opam var <package>:doc).
 
 (install
  (package rowtype)
+ (section doc)
+ (source_trees
+  (agents as .)))
+
+(install
+ (package rowtype-migrate)
+ (section doc)
+ (source_trees
+  (agents as .)))
+
+(install
+ (package rowtype-postgres)
+ (section doc)
+ (source_trees
+  (agents as .)))
+
+(install
+ (package rowtype-sqlite)
+ (section doc)
+ (source_trees
+  (agents as .)))
+
+(install
+ (package rowtype-test)
  (section doc)
  (source_trees
   (agents as .)))

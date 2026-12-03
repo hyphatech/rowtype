@@ -1,6 +1,8 @@
 (** The text forms SQLite keeps a value in where it has no kind of value for one
     -- an instant, a date, an interval, an array -- written and read with no IO.
-*)
+
+    Its documents, a page for each part:
+    [$(opam var rowtype-sqlite:doc)/llms.txt]. *)
 
 val instant : Ptime.t -> string
 (** [2026-10-20 09:24:46.621000]: in UTC, to the microsecond below, as SQLite's

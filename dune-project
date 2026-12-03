@@ -55,7 +55,12 @@
   (ocamlformat
    (and
     :with-dev-setup
-    (= 0.29.0)))))
+    (= 0.29.0)))
+  (hypha-litany
+   (and
+    :with-dev-setup
+    (>= 1.3.0)
+    (< 2.0.0)))))
 
 (package
  (name rowtype-postgres)

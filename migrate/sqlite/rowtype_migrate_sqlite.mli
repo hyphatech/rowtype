@@ -1,6 +1,9 @@
 (** Migrations on SQLite, by {!Rowtype_migrate}'s files and rules: the library
     [rowtype-migrate.sqlite], built where [rowtype-sqlite] is installed.
 
+    Its page, with its examples:
+    [$(opam var rowtype-migrate:doc)/pages/guide/migrations.md].
+
     SQLite has no lock over a run: each migration's transaction takes the write
     lock as it begins and first asks the record whether another process applied
     it while this one waited, so two processes migrating at once take turns. A

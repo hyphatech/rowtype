@@ -34,10 +34,12 @@ test: ## run the tests
 	$(OPAM) ./_build/default/testing/bin/main.exe run --runtime $(RUNTIME) -- \
 	  $(OPAM) dune test --force
 
-# Release is the profile opam installs with.
-lint: ## check formatting, docs and the release build
+# Release is the profile opam installs with. litany holds the code to
+# Hypha's rules, as the litany file selects them.
+lint: ## check formatting, docs, the release build and Hypha's rules
 	$(OPAM) dune build @all @fmt @doc
 	$(OPAM) dune build --profile release @all
+	$(OPAM) litany check
 
 fmt: ## format the code
 	$(OPAM) dune fmt

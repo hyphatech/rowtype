@@ -17,6 +17,7 @@ names it as a module (`Rowtype_postgres`).
 | `rowtype-postgres` | `rowtype-postgres` | The Postgres backend, over [postgres-eio](https://hyphatech.github.io/postgres-eio/) |
 | `rowtype-sqlite` | `rowtype-sqlite` | The SQLite backend, over the [sqlite3](https://github.com/mmottl/sqlite3-ocaml) binding |
 | `rowtype-migrate` | `rowtype-migrate`, `rowtype-migrate.postgres`, `rowtype-migrate.sqlite` | The migrations and the `rowtype-migrate` command, for each dialect installed beside it |
+| `rowtype-test` | `rowtype-test` | A Postgres database a test run owns: a server for the run, a database of its own for each case that asks, and the `rowtype-test` command |
 
 ## rowtype
 

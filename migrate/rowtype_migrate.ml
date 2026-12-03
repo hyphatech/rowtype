@@ -371,7 +371,7 @@ let read migrations recorded =
         | Some _ -> ((fun v -> v <= b.version), None)
         | None -> ((fun _ -> false), Some b))
   in
-  let highest = List.fold_left (fun h (v, _, _) -> max h v) 0 recorded in
+  let highest = List.fold_left (fun h (v, _, _) -> Int.max h v) 0 recorded in
   let to_apply =
     List.filter (fun m -> Option.is_none (recorded_as m.version)) migrations
     |> List.sort (fun a b -> Int.compare a.version b.version)

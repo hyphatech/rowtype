@@ -1,5 +1,12 @@
 # Changes
 
+## 0.10.4 (2026-12-03)
+
+- Every package installs the documentation for agents, `llms.txt` and every
+  page, in `$(opam var <package>:doc)`, and every interface it installs
+  names its page there, or `llms.txt`. The README's *With an agent* says so.
+- The reference's table of packages names `rowtype-test`.
+
 ## 0.10.3 (2026-11-22)
 
 - The rowtype package installs its documentation for agents: each page as

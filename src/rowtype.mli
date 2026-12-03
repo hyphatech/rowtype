@@ -1,5 +1,7 @@
 (** A query's shape, described once, for any SQL database.
 
+    Its documents, a page for each part: [$(opam var rowtype:doc)/llms.txt].
+
     One {!ty} value describes a query's shape {i once} and drives both
     directions -- binding parameters and decoding rows -- and a {!statement} is
     a query with its shapes and how many rows it answers, declared once and run

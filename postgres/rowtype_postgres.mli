@@ -1,6 +1,9 @@
 (** {{!Rowtype}rowtype} over Postgres, through [postgres-eio]: the one place the
     two meet.
 
+    Its documents, a page for each part:
+    [$(opam var rowtype-postgres:doc)/llms.txt].
+
     Statements are Postgres's as written, [$1] for a shape's first value. An
     {!Rowtype.instant} is a [timestamptz], which keeps the microsecond too, sent
     as ISO 8601 in UTC and read back whatever the session's time zone, which the

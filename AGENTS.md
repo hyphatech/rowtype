@@ -13,7 +13,7 @@ user-visible change updates.
 make setup   # once: the switch rowtype, all dependencies
 make test    # starts the test Postgres in Podman, runs every test;
              # RUNTIME=docker for Docker
-make lint    # formatting, odoc, and the release build
+make lint    # formatting, odoc, the release build, and Hypha's rules by litany
 make fmt     # format in place
 make docs    # the documentation site into _build/docs, as Pages publishes it, and
              # agents/ from its pages
@@ -207,9 +207,9 @@ Each rule comes with why it exists and the test that catches a break.
   open is a span's alone**, `Mtime.Span.(10 * s)`. Why: the walk exists to
   pattern-match that GADT, and every constructor qualified would bury the
   match; a span's operators are made to be opened around the one
-  expression, as OCAML.md writes one. Symptom:
-  `rg -n '^\s*open |\b[A-Z]\w*\.[(\[{]' -g '*.ml' src postgres sqlite migrate | rg -v 'Mtime\.Span\.\('`
-  finds anything but `open Shape`.
+  expression, as OCAML.md writes one. Symptom: `make lint`'s litany
+  reports `open-of-ordinary-module`, which `open Shape` is allowed with
+  its reason beside it.
 
 ## Changes and releases
 

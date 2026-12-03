@@ -140,9 +140,10 @@ module type S = sig
   val exec_raw : conn -> string -> (unit, [> error ]) result
 end
 
-(* The walk exists to pattern-match the GADT, and qualifying every
-   constructor would bury the one thing it does. *)
-open Shape
+open Shape [@@litany.allow
+             "open-of-ordinary-module: the walk exists to pattern-match the \
+              GADT, and qualifying every constructor would bury the one thing \
+              it does"]
 
 let rec holds_array : type a. a ty -> bool = function
   | Unit | Scalar _ -> false
