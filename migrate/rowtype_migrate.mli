@@ -6,6 +6,12 @@
     [rowtype-migrate.sqlite], built where that dialect's backend is installed,
     so a program links the dialects it uses and no other.
 
+    Its documents, a page for each part:
+    [$(opam var rowtype-migrate:doc)/llms.txt].
+
+    Its page, with its examples:
+    [$(opam var rowtype-migrate:doc)/pages/guide/migrations.md].
+
     A migration is a file named [<version>_<name>.sql] in one directory, the
     version a UTC timestamp of fourteen digits. They are applied by the
     [rowtype-migrate] command, which links no application:

@@ -2,6 +2,12 @@
     place the two meet, and the one package of rowtype that binds C, since
     SQLite is a library, not a server, and has no protocol to speak in OCaml.
 
+    Its documents, a page for each part:
+    [$(opam var rowtype-sqlite:doc)/llms.txt].
+
+    Its page, with its examples:
+    [$(opam var rowtype-sqlite:doc)/pages/guide/sqlite.md].
+
     Statements are SQLite's as written. A placeholder is [$1], [$2], ... as in
     every backend, or SQLite's own [?1] or [?], each bound by its number from
     the shape's values, so [$1] twice asks about one value twice. One with a

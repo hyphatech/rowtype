@@ -1,6 +1,9 @@
 (** Migrations on Postgres, by {!Rowtype_migrate}'s files and rules: the library
     [rowtype-migrate.postgres], built where [rowtype-postgres] is installed.
 
+    Its page, with its examples:
+    [$(opam var rowtype-migrate:doc)/pages/guide/migrations.md].
+
     A run holds a Postgres advisory lock, so two processes migrating at once
     take turns and the second finds nothing left to do; each migration runs only
     on the session that took it. The connection's bounds are lifted for the run:

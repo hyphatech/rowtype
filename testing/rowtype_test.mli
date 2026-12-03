@@ -3,6 +3,12 @@
     that asks, and nothing left once the run ends -- whether it passed, failed
     or raised.
 
+    Its documents, a page for each part:
+    [$(opam var rowtype-test:doc)/llms.txt].
+
+    Its page, with its examples:
+    [$(opam var rowtype-test:doc)/pages/guide/test-databases.md].
+
     {[
     let () =
       Eio_main.run @@ fun env ->

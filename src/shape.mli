@@ -1,5 +1,7 @@
 (** The shape of a query.
 
+    Its documents, a page for each part: [$(opam var rowtype:doc)/llms.txt].
+
     A {!ty} describes a query's shape {i once} and drives both directions --
     binding parameters and decoding rows. This module holds the description and
     nothing that runs one; {!Rowtype} walks it against a backend.

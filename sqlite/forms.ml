@@ -38,7 +38,7 @@ let date_of_string s =
    microsecond an instant is written to, so one read is one that writes
    back as itself, and compares with one written. *)
 let picoseconds fraction =
-  let kept = String.sub fraction 0 (min 6 (String.length fraction)) in
+  let kept = String.sub fraction 0 (Int.min 6 (String.length fraction)) in
   Option.map
     (fun us -> Int64.mul (Int64.of_int us) 1_000_000L)
     (int_of_string_opt (kept ^ String.make (6 - String.length kept) '0'))

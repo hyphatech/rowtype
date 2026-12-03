@@ -680,7 +680,7 @@ module Pool = struct
            "a database in memory is each connection's own, so a pool of \
             them             is many databases: give the pool a file")
     else
-      let size = max 1 size in
+      let size = Int.max 1 size in
       let remake () = connect ~sw ~mono_clock ?timeout ?observe file in
       let rec made k acc =
         if k = 0 then Ok acc

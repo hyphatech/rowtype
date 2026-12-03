@@ -79,14 +79,14 @@ The same statements run on SQLite unchanged: [SQLite](https://hyphatech.github.i
 
 ## With an agent
 
-Each release installs its documentation for an agent with it, at
-`$(opam var rowtype:doc)`: `llms.txt`, and every page in Markdown. An agent
-reads it when your project's `AGENTS.md` tells it to:
+Every package of rowtype installs its documentation for an agent with it, at
+`$(opam var <package>:doc)`: `llms.txt`, and every page in Markdown. An
+agent reads it when your project's `AGENTS.md` tells it to:
 
 ```md
-Before writing code with rowtype, read `$(opam var rowtype:doc)/llms.txt` and
-the pages it lists for the parts you need, and use those parts rather than
-writing your own.
+Before working with rowtype, read `llms.txt` in `$(opam var <package>:doc)`,
+for any rowtype package the project installs, then the pages it lists for the
+parts you need, and use those parts rather than writing your own.
 ```
 
 ## Contributing
