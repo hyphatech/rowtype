@@ -59,7 +59,7 @@
   (hypha-litany
    (and
     :with-dev-setup
-    (>= 1.3.0)
+    (>= 1.6.0)
     (< 2.0.0)))))
 
 (package
