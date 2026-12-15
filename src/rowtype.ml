@@ -1,11 +1,23 @@
 let ( let* ) = Result.bind
 
+type reason =
+  [ `Address
+  | `Request
+  | `Lookup
+  | `Connect
+  | `Certificate
+  | `Tls
+  | `Timeout
+  | `Closed
+  | `Unreadable
+  | `Too_large ]
+
 type error =
   [ `Conflict of string option
   | `Not_serializable of string
   | `Connection of [ `Closed ]
-  | `Lost of string
-  | `Unsent of string
+  | `Lost of reason * string
+  | `Unsent of reason * string
   | `Db of string ]
 
 let error_to_string : [< error ] -> string = function
@@ -13,7 +25,7 @@ let error_to_string : [< error ] -> string = function
   | `Conflict None -> "a constraint refused it"
   | `Not_serializable m -> m
   | `Connection `Closed -> "the connection is closed"
-  | `Lost m | `Unsent m -> m
+  | `Lost (_, m) | `Unsent (_, m) -> m
   | `Db m -> m
 
 (* ------------------------------------------------------------------ *)

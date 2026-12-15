@@ -1,5 +1,16 @@
 # Changes
 
+## 0.11.0 (2026-12-15)
+
+- `` `Lost `` and `` `Unsent `` carry a reason beside their words, `` `Lost
+  (`Timeout, m) ``, where they carried the words alone: `Rowtype.reason` says
+  whether a name had no address, nothing took the connection, the
+  certificate was not trusted, TLS failed, a limit passed, the connection
+  closed or the server broke its protocol. A dialect's
+  `transaction_failure` carries the same, and so does every library of
+  Hypha Stack.
+- `rowtype-postgres` takes postgres-eio 0.6.
+
 ## 0.10.4 (2026-12-03)
 
 - Every package installs the documentation for agents, `llms.txt` and every

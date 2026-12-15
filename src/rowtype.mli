@@ -30,6 +30,22 @@
     Pooling belongs to whatever owns the connections, where the scheduler is;
     the rest is weight this does not use. *)
 
+type reason =
+  [ `Address  (** nowhere to call: an address or a URL that names no host *)
+  | `Request  (** what was to be sent cannot be written *)
+  | `Lookup  (** the host's name has no address *)
+  | `Connect  (** no address of it took a connection, or no file opened *)
+  | `Certificate  (** its certificate is not trusted, or not for it *)
+  | `Tls  (** any other failure of TLS *)
+  | `Timeout  (** a limit on the wait passed *)
+  | `Closed  (** the connection ended or failed *)
+  | `Unreadable  (** what came back is not what the protocol says *)
+  | `Too_large  (** what came back is longer than its limit *) ]
+(** What went wrong with a connection, for a program to match on: one type in
+    every library of Hypha Stack, written out in each, so that a statement's
+    failure and a call's join in one result. No database answers [`Request] or
+    [`Too_large]. *)
+
 type error =
   [ `Conflict of string option
     (** a constraint refused the write because of other rows -- a unique key, an
@@ -50,7 +66,7 @@ type error =
           would have done was done *) ]
     (** what the statement met in its connection, a state of the connection's
         own *)
-  | `Lost of string
+  | `Lost of reason * string
     (** the connection failed with the statement sent and no answer back -- a
         timeout, a socket that broke, a server that ended the session -- in
         words for a log: what the statement did is unknown, and a write may have
@@ -58,7 +74,7 @@ type error =
         known or doing it twice is harmless. Inside a transaction, a statement
         lost before its [COMMIT] did nothing, since an open transaction ends
         with its connection; only a lost [COMMIT] may have committed. *)
-  | `Unsent of string
+  | `Unsent of reason * string
     (** the work never went out -- a connection that could not be made, or made
         again, before it was sent -- in words for a log: nothing was done, so
         trying again is safe *)

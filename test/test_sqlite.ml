@@ -828,7 +828,7 @@ let test_closed () =
   | Error (`Connection `Closed) -> ()
   | _ -> Alcotest.fail "a closed connection ran a statement");
   match Sq.connect ~sw ~mono_clock "/no/such/directory/x.db" with
-  | Error (`Unsent _) -> ()
+  | Error (`Unsent (`Connect, _)) -> ()
   | Error e -> Alcotest.failf "unexpected error: %s" (Sq.error_to_string e)
   | Ok _ -> Alcotest.fail "opened a file in no directory"
 

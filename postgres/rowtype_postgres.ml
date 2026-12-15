@@ -72,8 +72,8 @@ let words : [< Pg.error ] -> string = function
    -- a connection closed, or one that could not be made -- in the words
    this library uses, and anything else is [`Db]. *)
 let db_error : Pg.error -> [> S.error ] = function
-  | `Lost m -> `Lost m
-  | `Unsent m -> `Unsent m
+  | `Lost failure -> `Lost failure
+  | `Unsent failure -> `Unsent failure
   | `Connection `Closed -> `Connection `Closed
   | (`Server _ | `Refused _) as e -> `Db (words e)
 
@@ -462,7 +462,8 @@ module Backend = struct
      instead of the statement's answer: sent, and no answer back, as the
      driver's own [`Lost] is. Whether the statement ran is not known. *)
   let error : failure -> [> S.error ] = function
-    | `Server e when ends_session e -> `Lost (Pg.error_to_string (`Server e))
+    | `Server e when ends_session e ->
+        `Lost (`Closed, Pg.error_to_string (`Server e))
     | `Server e when List.mem (Pg.Server_error.sqlstate e) other_rows ->
         `Conflict (Pg.Server_error.constraint_name e)
     (* 40001 is SQL's serialization failure and 40P01 Postgres's deadlock:
@@ -624,8 +625,8 @@ module Transaction = struct
     [ `Not_committed of string
     | `Conflict of string option
     | `Not_serializable of string
-    | `Lost of string
-    | `Unsent of string ]
+    | `Lost of S.reason * string
+    | `Unsent of S.reason * string ]
 
   (* No level named is the database's own default, so a plain [begin]. *)
   let begin_statement = function
@@ -670,9 +671,9 @@ module Transaction = struct
 
   (* A COMMIT sent and no answer back may have committed: the server can
      commit and lose the connection before its answer is read. *)
-  let lost detail =
+  let lost (reason, detail) =
     Log.err (fun m -> m "a transaction's COMMIT was lost: %s" detail);
-    Error (`Lost detail)
+    Error (`Lost (reason, detail))
 
   (* Postgres answers COMMIT on an aborted transaction with a rollback and no
      error, so what the work answered is what tells the two apart: a refusal
@@ -684,7 +685,7 @@ module Transaction = struct
       let* () = revive db in
       begin_ db (begin_statement isolation)
     with
-    | Error (`Unsent m) -> Error (`Unsent m)
+    | Error (`Unsent failure) -> Error (`Unsent failure)
     | Error e -> not_committed "begin" (S.error_to_string e)
     | Ok () -> (
         match work db with
@@ -714,7 +715,7 @@ module Transaction = struct
             | Error (`Conflict name) -> Error (`Conflict name)
             | Error (`Not_serializable detail) ->
                 Error (`Not_serializable detail)
-            | Error (`Lost detail) -> lost detail
+            | Error (`Lost failure) -> lost failure
             | Error e -> not_committed "commit" (S.error_to_string e))
         | Error e when not (keep e) ->
             rollback db;
@@ -733,7 +734,7 @@ module Transaction = struct
             | Error (`Conflict name) -> Error (`Conflict name)
             | Error (`Not_serializable detail) ->
                 Error (`Not_serializable detail)
-            | Error (`Lost detail) -> lost detail
+            | Error (`Lost failure) -> lost failure
             | Error failure ->
                 not_committed "commit" (S.error_to_string failure)))
 
@@ -756,7 +757,7 @@ module Transaction = struct
       | answer -> answer
     in
     match revive db with
-    | Error (`Unsent m) -> Error (`Unsent m)
+    | Error (`Unsent failure) -> Error (`Unsent failure)
     | Error e -> not_committed "begin" (S.error_to_string e)
     | Ok () -> (
         match Pg.status db.pg with

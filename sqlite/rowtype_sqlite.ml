@@ -563,7 +563,8 @@ let connect ~sw ~mono_clock ?(timeout = Mtime.Span.(5 * s))
                 Error m))
   in
   match opened with
-  | Error m -> Error (`Unsent ("the database could not be opened: " ^ m))
+  | Error m ->
+      Error (`Unsent (`Connect, "the database could not be opened: " ^ m))
   | Ok db ->
       let t =
         {
