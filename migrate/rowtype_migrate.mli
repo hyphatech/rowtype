@@ -239,8 +239,8 @@ type transaction_failure =
   [ `Not_committed of string
   | `Conflict of string option
   | `Not_serializable of string
-  | `Lost of string
-  | `Unsent of string ]
+  | `Lost of Rowtype.reason * string
+  | `Unsent of Rowtype.reason * string ]
 (** What a dialect's transaction may add to its work's failures. *)
 
 (** Whether a database holds the record, and which of the columns a record made

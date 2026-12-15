@@ -1528,7 +1528,7 @@ let test_ok_from_an_aborted_transaction_is_not_committed suite () =
             Ok ())
       with
       | Error (`Not_committed _) -> ()
-      | Error (`Not_serializable m | `Lost m | `Unsent m) ->
+      | Error (`Not_serializable m | `Lost (_, m) | `Unsent (_, m)) ->
           Alcotest.failf "not the commit's: %s" m
       | Error (`Conflict _) -> Alcotest.fail "not the commit's: a conflict"
       | Ok () -> Alcotest.fail "a swallowed failure answered success")

@@ -251,8 +251,8 @@ let test_every_failure_has_its_words () =
       `Conflict None;
       `Not_serializable "could not serialize access";
       `Connection `Closed;
-      `Lost "the connection timed out";
-      `Unsent "no address answered";
+      `Lost (`Timeout, "the connection timed out");
+      `Unsent (`Connect, "no address answered");
       `Db "relation \"users\" does not exist";
     ]
   in

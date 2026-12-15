@@ -29,6 +29,13 @@ nothing, since an open transaction ends with its connection; only a lost
 
 <Code code={signUp} lang="ocaml" title="sign_up.ml" />
 
+`` `Lost `` and `` `Unsent `` carry why and the words for a log,
+`` `Lost (`Timeout, words) ``: `Rowtype.reason` is `` `Lookup ``,
+`` `Connect ``, `` `Certificate ``, `` `Tls ``, `` `Timeout ``,
+`` `Closed `` or `` `Unreadable `` for a database, and the same type in every
+library of Hypha Stack, so one handler tells a statement's failure and an
+HTTP call's alike.
+
 They are polymorphic variants, so they join your own errors in one result.
 A match on them ends in a catch-all, as here, since a later release may add
 one.

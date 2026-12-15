@@ -224,11 +224,11 @@ module Transaction : sig
       (** its [COMMIT] found it could not be ordered with a concurrent
           transaction, as a statement's {!Rowtype.error} says when one does, and
           its retries did not get past it *)
-    | `Lost of string
+    | `Lost of Rowtype.reason * string
       (** its [COMMIT] was sent and the connection failed before the answer
           came: it may have committed, as a statement's {!Rowtype.error} says of
           a write lost in flight *)
-    | `Unsent of string
+    | `Unsent of Rowtype.reason * string
       (** it never began: its connection, lost before it, could not be made
           again -- nothing answered -- so nothing of the work was sent, and
           running it again is safe *) ]

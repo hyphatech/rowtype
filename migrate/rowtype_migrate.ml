@@ -456,8 +456,8 @@ type transaction_failure =
   [ `Not_committed of string
   | `Conflict of string option
   | `Not_serializable of string
-  | `Lost of string
-  | `Unsent of string ]
+  | `Lost of S.reason * string
+  | `Unsent of S.reason * string ]
 
 (* Whether a database holds the record, and which of the columns a record
    made before them may lack it has. *)
