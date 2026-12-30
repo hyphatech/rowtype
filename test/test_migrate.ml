@@ -613,6 +613,10 @@ let on_server suite f url =
   f ~sw:(Db_target.sw suite) ~net:(Db_target.net suite)
     ~mono_clock:(Db_target.mono suite) url
 
+let create ?if_missing suite =
+  on_server suite (fun ~sw ~net ~mono_clock target ->
+      Rowtype_migrate_postgres.create ~sw ~net ~mono_clock ?if_missing target)
+
 (* The process manager a dump's or a squash's [pg_dump] runs through. *)
 let process_mgr suite = Eio.Stdenv.process_mgr (Db_target.env suite)
 
@@ -629,18 +633,24 @@ let test_a_database_is_made_and_dropped suite () =
   | Error (`No_database missing) ->
       Alcotest.(check string) "names it" name missing
   | Error e -> Alcotest.failf "not said missing: %s" (words e));
-  ok_s (on_server suite Rowtype_migrate_postgres.create url);
+  ok_s (create suite url);
   Fun.protect
     ~finally:(fun () ->
       ok_s (on_server suite Rowtype_migrate_postgres.drop url))
     (fun () ->
       ok_s (connects ());
-      Alcotest.(check bool)
-        "made twice" false
-        (Result.is_ok (on_server suite Rowtype_migrate_postgres.create url)));
+      Alcotest.(check bool) "made twice" false (Result.is_ok (create suite url));
+      ok_s (create ~if_missing:true suite url);
+      ok_s (connects ()));
   ok_s (on_server suite Rowtype_migrate_postgres.drop url);
   Alcotest.(check bool) "and gone" false (Result.is_ok (connects ()));
-  ok_s (on_server suite Rowtype_migrate_postgres.drop url)
+  ok_s (on_server suite Rowtype_migrate_postgres.drop url);
+  Fun.protect
+    ~finally:(fun () ->
+      ok_s (on_server suite Rowtype_migrate_postgres.drop url))
+    (fun () ->
+      ok_s (create ~if_missing:true suite url);
+      ok_s (connects ()))
 
 (* Two processes migrating one database at once take turns under the
    advisory lock: both succeed, and every migration runs once. *)

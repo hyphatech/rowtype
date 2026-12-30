@@ -6,7 +6,7 @@ Plain SQL files named `<UTC stamp>_<name>.sql`, forward only, applied by a
 command of their own before your application starts:
 
 ```sh
-rowtype-migrate create             # make the database
+rowtype-migrate create             # make the database; --if-missing leaves one there
 rowtype-migrate new add_users      # migrations/<UTC stamp>_add_users.sql
 rowtype-migrate up                 # apply what is pending
 rowtype-migrate status [--check]   # applied and pending

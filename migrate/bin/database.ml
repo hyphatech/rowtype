@@ -31,7 +31,7 @@ type t = {
     through:M.version ->
     M.migration list ->
     (M.migration, string) result;
-  create : unit -> (unit, string) result;
+  create : if_missing:bool -> (unit, string) result;
   drop : unit -> (unit, string) result;
 }
 

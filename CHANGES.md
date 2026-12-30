@@ -1,5 +1,12 @@
 # Changes
 
+## 0.12.1 (2026-12-30)
+
+- `rowtype-migrate create --if-missing` leaves a database that is there as it
+  is and succeeds, on Postgres and on SQLite, so a script that readies one may
+  run again. `Rowtype_migrate_postgres.create` and
+  `Rowtype_migrate_sqlite.create` take `?if_missing`.
+
 ## 0.12.0 (2026-12-15)
 
 - `Rowtype.reason` is the ways a connection fails and nothing else: `` `Request ``

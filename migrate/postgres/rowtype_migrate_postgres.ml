@@ -197,6 +197,12 @@ let closing conn f =
     ~finally:(fun () -> Eio.Cancel.protect (fun () -> Pg.close conn))
     (fun () -> f conn)
 
+let exists admin name =
+  Pg.run admin
+    (S.find ~params:S.text ~row:S.bool
+       "select exists (select 1 from pg_database where datname = $1)")
+    name
+
 (* A database that is not there is the one failure to connect with a next
    step to name, and the server's own database says whether it is that. *)
 let missing ~sw ~net ~mono_clock (c : Pg.Conninfo.t) e =
@@ -205,12 +211,7 @@ let missing ~sw ~net ~mono_clock (c : Pg.Conninfo.t) e =
       connect ~sw ~net ~mono_clock (Pg.Conninfo.with_database c "postgres")
     in
     closing admin (fun admin ->
-        Result.map
-          (fun there -> (c.database, there))
-          (Pg.run admin
-             (S.find ~params:S.text ~row:S.bool
-                "select exists (select 1 from pg_database where datname = $1)")
-             c.database))
+        Result.map (fun there -> (c.database, there)) (exists admin c.database))
   with
   | Ok (name, false) -> `No_database name
   | Ok (_, true) | Error _ -> (e :> [> M.error ])
@@ -237,9 +238,16 @@ let on_server ~sw ~net ~mono_clock (c : Pg.Conninfo.t) f =
   with_connection ~sw ~net ~mono_clock (Pg.Conninfo.with_database c "postgres")
     (fun admin -> f admin c.database)
 
-let create ~sw ~net ~mono_clock c =
+(* Asked for only after a refusal, so one that another process makes at the
+   same moment is found too. *)
+let create ~sw ~net ~mono_clock ?(if_missing = false) c =
   on_server ~sw ~net ~mono_clock c (fun admin name ->
-      Pg.exec_raw admin ("create database " ^ quoted name))
+      match Pg.exec_raw admin ("create database " ^ quoted name) with
+      | Error _ as refused when if_missing -> (
+          match exists admin name with
+          | Ok true -> Ok ()
+          | Ok false | Error _ -> refused)
+      | made -> made)
 
 (* Not [with (force)]: Postgres refuses to drop a database somebody is
    connected to, the one guard there is against the wrong URL. *)

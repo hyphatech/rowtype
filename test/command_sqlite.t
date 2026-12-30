@@ -13,6 +13,12 @@ migrated, read, dumped, squashed and dropped by its file.
   $ rowtype-migrate create --url sqlite:app.db
   the database app.db exists already
   [1]
+  $ rowtype-migrate create --if-missing --url sqlite:app.db
+  $ rowtype-migrate create --if-missing --url sqlite:no-such-folder/app.db 2>/dev/null
+  [1]
+  $ rowtype-migrate create --if-missing --url sqlite:m
+  m is a folder, not a database
+  [1]
   $ cat > m/20260101000000_users.sql <<'END'
   > create table users (id integer primary key, name text not null);
   > insert into users (name) values ('ada');
