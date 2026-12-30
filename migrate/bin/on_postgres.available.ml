@@ -41,10 +41,10 @@ let of_target target : Database.t =
                P.squash ~sw ~net ~mono_clock ~process_mgr ~table ~libraries
                  ?pg_dump ?restrict_key ~through ~migrations target)));
     create =
-      (fun () ->
+      (fun ~if_missing ->
         told
           (in_eio (fun ~sw ~net ~mono_clock ~process_mgr:_ ->
-               P.create ~sw ~net ~mono_clock target)));
+               P.create ~sw ~net ~mono_clock ~if_missing target)));
     drop =
       (fun () ->
         told

@@ -254,8 +254,13 @@ let test_a_database_is_made_and_dropped () =
   Alcotest.(check bool)
     "made twice" false
     (Result.is_ok (Q.create ~sw ~mono_clock file));
+  ok (Q.create ~sw ~mono_clock ~if_missing:true file);
+  ok (connects ());
   ok (Q.drop file);
   Alcotest.(check bool) "and gone" false (Result.is_ok (connects ()));
+  ok (Q.drop file);
+  ok (Q.create ~sw ~mono_clock ~if_missing:true file);
+  ok (connects ());
   ok (Q.drop file);
   (* A WAL database keeps two files beside it while a connection is open,
      which go with it. *)

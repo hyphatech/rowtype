@@ -39,11 +39,13 @@ val create :
   sw:Eio.Switch.t ->
   net:_ Eio.Net.t ->
   mono_clock:_ Eio.Time.Mono.t ->
+  ?if_missing:bool ->
   Rowtype_postgres.Conninfo.t ->
   (unit, [> Rowtype_migrate.error ]) result
 (** [create ~sw ~net ~mono_clock target]: make the database the target names,
     connecting as {!run} does but on [sw], from the server's own [postgres]; one
-    that exists is refused, as Postgres refuses it. *)
+    that exists is refused, as Postgres refuses it, or left as it is where
+    [if_missing] is [true]. *)
 
 val drop :
   sw:Eio.Switch.t ->

@@ -54,11 +54,13 @@ let of_file file : Database.t =
               ~mono_clock:(Eio.Stdenv.mono_clock env)
               ~table ~libraries ~through migrations ));
     create =
-      (fun () ->
+      (fun ~if_missing ->
         told
           ( Eio_main.run @@ fun env ->
             Eio.Switch.run @@ fun sw ->
-            Q.create ~sw ~mono_clock:(Eio.Stdenv.mono_clock env) file ));
+            Q.create ~sw
+              ~mono_clock:(Eio.Stdenv.mono_clock env)
+              ~if_missing file ));
     drop = (fun () -> told (Q.drop file));
   }
 

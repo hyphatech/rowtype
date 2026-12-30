@@ -392,23 +392,32 @@ let squash =
          exits (run dir target table pg_dump key through sources))
     $ dir $ target $ table $ pg_dump $ restrict_key $ through $ sources)
 
-let on_database name ~doc f =
-  Cmd.v (Cmd.info name ~doc)
+let create =
+  let if_missing =
+    Arg.value
+      (Arg.flag
+         (Arg.info [ "if-missing" ]
+            ~doc:"Leave a database that is there as it is, and exit 0."))
+  in
+  Cmd.v
+    (Cmd.info "create" ~doc:"Make the database the URL names.")
+    (Term.const (fun if_missing target ->
+         exits
+           (let* (db : Database.t) = target in
+            db.create ~if_missing))
+    $ if_missing $ target)
+
+let drop =
+  Cmd.v
+    (Cmd.info "drop"
+       ~doc:
+         "Drop the database the URL names; on Postgres, one nobody is \
+          connected to.")
     (Term.const (fun target ->
          exits
            (let* (db : Database.t) = target in
-            f db))
+            db.drop ()))
     $ target)
-
-let create =
-  on_database "create" ~doc:"Make the database the URL names." (fun db ->
-      db.create ())
-
-let drop =
-  on_database "drop"
-    ~doc:
-      "Drop the database the URL names; on Postgres, one nobody is connected \
-       to." (fun db -> db.drop ())
 
 (* What the libraries could not answer as a value -- a scratch database
    left on the server -- reaches the terminal as a warning or worse, and

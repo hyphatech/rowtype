@@ -24,10 +24,11 @@ val run :
 val create :
   sw:Eio.Switch.t ->
   mono_clock:_ Eio.Time.Mono.t ->
+  ?if_missing:bool ->
   string ->
   (unit, [> Rowtype_migrate.error ]) result
 (** [create ~sw ~mono_clock file]: make the database, an empty file; one that
-    exists is refused. *)
+    exists is refused, or left as it is where [if_missing] is [true]. *)
 
 val drop : string -> (unit, [> Rowtype_migrate.error ]) result
 (** [drop file]: remove the database, if it is there, with the files SQLite

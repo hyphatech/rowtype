@@ -106,11 +106,14 @@ let run env file f =
 (* The files SQLite keeps beside a database while it is open. *)
 let beside file = [ file ^ "-journal"; file ^ "-wal"; file ^ "-shm" ]
 
-let create ~sw ~mono_clock file =
+let create ~sw ~mono_clock ?(if_missing = false) file =
   if in_memory file then
     Error (`Invalid_argument "a database in memory is made by opening it")
   else if Sys.file_exists file then
-    Error (`Db (Printf.sprintf "the database %s exists already" file))
+    if Sys.is_directory file then
+      Error (`Db (Printf.sprintf "%s is a folder, not a database" file))
+    else if if_missing then Ok ()
+    else Error (`Db (Printf.sprintf "the database %s exists already" file))
   else
     let* conn = Sq.connect ~sw ~mono_clock file in
     Sq.close conn;
